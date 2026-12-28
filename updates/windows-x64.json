@@ -2,8 +2,8 @@
   "schema": 1,
   "app": "Ruby",
   "platform": "windows-x64",
-  "version": "1.7.0",
-  "summary": "Ruby Live public rooms, one-tap listening, private Jam, Discord credits and official downloads for Windows and Android.",
-  "bytes": 78885376,
-  "sha256": "de64ebd6d6c215a9d773d957cf60310dc116870b19f32c1526ddc95126e2df9e"
+  "version": "1.7.1",
+  "summary": "Updates now use rubymusic.top exclusively. The custom website field and Save site button have been removed.",
+  "bytes": 78838272,
+  "sha256": "3ab41cf41de0ae6b7c7d954b86499eb176bd8b3c9aac7a68053741224e9f2051"
 }
