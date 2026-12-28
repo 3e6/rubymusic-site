@@ -1,37 +1,92 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c0b0d">
-<title>Ruby Music · مشغّل الموسيقى لويندوز</title>
+<meta name="theme-color" content="#080709">
+<meta name="description" content="حمّل Ruby Music لويندوز وأندرويد. شغّل موسيقاك واسمع ويّا أصدقائك بضغطة من داخل التطبيق.">
+<meta property="og:title" content="Ruby Music · 1.7.0">
+<meta property="og:image" content="https://rubymusic.top/brand/groove.webp">
+<meta property="og:url" content="https://rubymusic.top/">
+<link rel="canonical" href="https://rubymusic.top/">
 <link rel="icon" href="brand/mark.png">
-<style>
-*{box-sizing:border-box}body{margin:0;color:#f9f6f5;background:#0c0b0d;font:16px/1.75 "Segoe UI",Tahoma,Arial,sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 18% 48%,#5b0c1680,transparent 52%);z-index:-1}
-.shell{margin:auto;width:min(1160px,90%);min-height:100svh;display:flex;flex-direction:column}header,footer,main,.pair,a{display:flex;align-items:center;justify-content:space-between}header,footer{direction:ltr;gap:15px}header{padding:24px 0;border-bottom:1px solid #ffffff22}header img{width:100px}small,footer{color:#b4afb3;font-size:14px}button,summary{color:#ddd;cursor:pointer;font:inherit}button{background:transparent;border:1px solid #ffffff40;border-radius:24px;padding:5px 20px;font-size:14px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:4px}button:hover{background:#ffffff14}
-main{gap:6%;flex:1;padding:62px 0}article{width:49%}.version{font:600 13px/1.7 Consolas,monospace;letter-spacing:2px;color:#ff666c;display:inline-flex;align-items:center;gap:12px}.version:before{content:"";display:block;width:32px;height:2px;background:currentColor}
-h1{margin:20px 0 18px;font-size:clamp(44px,5.2vw,78px);line-height:1.25;letter-spacing:-.015em}h1 span{color:#ff4349}p{color:#c5bfc1;font-size:18px;max-width:26em;margin:0 0 32px}html[lang=en] h1{letter-spacing:-.058em;line-height:1.04}html[lang=en] main{flex-direction:row-reverse}
-.pair{gap:18px;justify-content:flex-start;flex-wrap:wrap}a{background:#dc162a;border-radius:14px;color:white;font-weight:700;padding:15px 24px;gap:13px;text-decoration:none;box-shadow:0 9px 45px #c9001326}a:hover{background:#f02235}a svg{width:20px;height:20px}.size{display:block;font:13px Arial;line-height:1.65;letter-spacing:.25px}details{margin-top:24px;font-size:14px;color:#cac6ca}summary{width:fit-content}details div{max-width:450px;margin-top:12px}code{display:block;color:#bbb;font-size:12px;overflow-wrap:anywhere;direction:ltr}
-.art{width:44%;display:grid;place-items:center;position:relative;isolation:isolate;direction:ltr}.disc{width:98%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;background:repeating-radial-gradient(circle,#fff1 0 .5px,transparent .9px 3px),conic-gradient(from 2deg,#111113,#3e373d 15deg,#07070a 46deg,#0e0d11 88deg,#6c2129 121deg,#111012 143deg,#08090a 173deg,#444247 209deg,#080709 241deg,#191619 293deg,#69242d 312deg,#110e10 340deg,#111113);box-shadow:0 0 0 5px #090709,0 0 0 6px #56323b,0 0 65px #e927402e,0 25px 48px #0009}
-.disc:before{content:"";position:absolute;inset:5%;border-radius:50%;border:2px solid #0c0808aa;box-shadow:inset 0 0 0 2px #ddd1,inset 0 0 0 38px #1111,inset 0 0 0 41px #0007,inset 0 0 0 75px #1111,inset 0 0 0 78px #0007}
-.label{border-radius:50%;width:40%;aspect-ratio:1;position:relative;background:radial-gradient(circle at 40% 28%,#ff5257,#bd0012 63%,#63000d);box-shadow:0 0 0 3px #f5575d,0 0 0 11px #060507,0 0 0 12px #8888;display:grid;justify-items:center;align-items:center;grid-template-rows:42% 16% 42%}.label img{width:57%;align-self:end;filter:drop-shadow(0 1px 1px #fff9) drop-shadow(0 3px 3px #410509)}.label i{width:8%;aspect-ratio:1;border-radius:50%;background:#090507;box-shadow:0 1px 2px #ff9393}.label b{font:700 clamp(8px,.8vw,12px) Arial;letter-spacing:2px;align-self:start;padding-top:6%}
-footer{border-top:1px solid #ffffff22;padding:24px 0;flex-wrap:wrap;font:13px Arial;letter-spacing:.4px}
-@media(max-width:760px){.shell{max-width:510px}main,html[lang=en] main{flex-direction:column-reverse;justify-content:center;gap:34px;padding:35px 0}article{width:100%}.art{width:min(60vw,265px)}h1{font-size:clamp(38px,10vw,54px);margin:10px 0}p{font-size:16px;margin-bottom:22px}.pair{gap:15px}a{padding:14px 18px;font-size:15px}header{padding:16px 0}header img{width:80px}.size{font-size:12px}footer{font-size:12px}details{margin-top:17px}}
-</style>
-<div class="shell">
-<header><img src="brand/ruby.png" alt="Ruby"><button id="lang" type="button" lang="en">English</button></header>
-<main><article>
-<div class="version" dir="ltr">RUBY MUSIC &nbsp; / &nbsp; 1.6.8</div>
-<h1><bdi id="line1">موسيقاك</bdi><br><span id="line2">على ذوقك.</span></h1>
-<p id="intro">شغّل أغانيك على ويندوز، واضبط السرعة والصدى لكل أغنية. ومع Jam تقدر تسمعها ويّا أصدقائك.</p>
-<div class="pair"><a href="Ruby-1.6.8-Windows-x64.zip" download><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4l9.5-1.4V11H1zm11.5-1.7L23 1v10H12.5zM1 13h9.5v8.4L1 20zM12.5 13H23v10l-10.5-1.3z"/></svg><span id="cta">تحميل لويندوز</span></a><small class="size" dir="ltr">Windows 10 / 11 · x64<br>ZIP · 32.3 MiB</small></div>
-<details><summary id="how">طريقة التشغيل وبصمة التحميل</summary><div id="help">أغلق Ruby وفك ضغط المجلد بالكامل. افتح Ruby.exe للتثبيت، أو No-Install.cmd للتجربة بدون تثبيت. ملف البرنامج غير موقّع رقمياً.</div><div dir="ltr">ZIP · SHA-256</div><code>05907fae068d9d5c2670461ccb9dc6b7ba6f22c88674b8f6e2ef95f661d73182</code></details>
-</article><div class="art" aria-hidden="true"><div class="disc"><div class="label"><img src="brand/ruby.png" alt=""><i></i><b>STEREO</b></div></div></div></main>
-<footer><span>Ruby Music &nbsp; / &nbsp; SoKa</span><span>rubymusic.top</span></footer>
+<link rel="preload" as="font" type="font/woff2" href="brand/arabic.woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ruby.css">
+<title>Ruby Music • حمّل روبي لويندوز وأندرويد</title>
+</head>
+<body>
+<svg id="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.3 4.5a20 20 0 0 0-5-1.6l-.65 1.34a19.6 19.6 0 0 0-5.32 0l-.7-1.34a20 20 0 0 0-4.98 1.6C.51 9.25-.36 13.8.07 18.29A20 20 0 0 0 6.2 21.4l1.27-2a11.7 11.7 0 0 1-1.93-.96l.47-.38a14.2 14.2 0 0 0 11.98 0l.48.38c-.62.38-1.28.7-1.95.96l1.28 2a20 20 0 0 0 6.12-3.11c.52-5.21-.84-9.76-3.62-13.79ZM8.05 15.5c-1.21 0-2.2-1.12-2.2-2.5s.97-2.5 2.2-2.5 2.23 1.12 2.2 2.5-.98 2.5-2.2 2.5Zm7.89 0c-1.21 0-2.2-1.12-2.2-2.5s.97-2.5 2.2-2.5 2.23 1.12 2.2 2.5-.97 2.5-2.2 2.5Z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 2h10v9H1zm12 0h10v9H13zM1 13h10v9H1zm12 0h10v9H13z"/></symbol>
+<symbol id="android" viewBox="0 0 24 24"><path d="m5 4 2.2 3.8M19 4l-2.2 3.8"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M.5 18C.5 3.2 23.5 3.2 23.5 18zM6 13a1.15 1.15 0 1 0 2.3 0A1.15 1.15 0 1 0 6 13m9.7 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0"/></symbol>
+<symbol id="eq" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6"/></symbol>
+<symbol id="radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 7a6.5 6.5 0 0 0 0 10M16 7a6.5 6.5 0 0 1 0 10M5 4a10.5 10.5 0 0 0 0 16M19 4a10.5 10.5 0 0 1 0 16"/></symbol>
+<symbol id="head" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6m-11 0h11v11"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+</svg>
+<header class="wrapper">
+<a href="#home" class="wordmark" aria-label="Ruby Music"><img src="brand/ruby.png" width="390" height="130" alt="Ruby"></a>
+<nav><a href="#download" data-en="Download">التحميل</a><a href="#live">Ruby Live</a><a href="#help" data-en="Help">المساعدة</a></nav>
+<div class="links">
+<a class="credit" aria-label="SoKa on Discord" href="https://discord.com/users/129402877071327232" target="_blank" rel="noopener noreferrer"><svg><use href="#discord"/></svg><span>SoKa</span></a>
+<button id="language" type="button"><svg><use href="#globe"/></svg><span data-en="العربية">English</span></button></div>
+</header>
+<main id="home">
+<section class="hero wrapper">
+<div class="lead">
+<div class="edition" dir="ltr"><b>RUBY MUSIC</b><span></span>V1.7.0</div>
+<h1><span data-en="One song.">نفس الأغنية.</span><br><em data-en="One moment.">بنفس اللحظة.</em></h1>
+<p data-en="Play your music on Windows and Android. Pick a host in Ruby Live and listen together with one tap. No code or invite link needed.">شغّل موسيقاك على ويندوز وأندرويد. ويا Ruby Live اختار منو تسمع ويّاه بضغطة، بدون كود أو رابط دعوة.</p>
+<div id="download">
+<a class="download primary" download href="Ruby-1.7.0-Windows-x64.zip"><svg><use href="#windows"/></svg><span><strong data-en="Get Ruby for Windows">تحميل لويندوز</strong><small dir="ltr">Windows 10/11 · x64</small></span></a>
+<a class="download secondary" download href="Ruby-1.7.0-Android-arm64.apk"><svg><use href="#android"/></svg><span><strong data-en="Get Ruby for Android">تحميل لأندرويد</strong><small dir="ltr">Android 8+ · ARM64 APK</small></span></a>
 </div>
-<script>
-const el=id=>document.getElementById(id),root=document.documentElement;
-const en={lang:"العربية",line1:"Your music,",line2:"your way.",intro:"Play your music on Windows. Set the speed and reverb for each track, or start a Jam to listen with friends.",cta:"Download for Windows",how:"Installation and checksum",help:"Quit Ruby and extract the whole folder. Run Ruby.exe to install, or No-Install.cmd to try it without installing. The executable is not digitally signed."};
-const ar=Object.fromEntries(Object.keys(en).map(k=>[k,el(k).textContent]));
-el("lang").onclick=()=>{let isEn=root.lang==="ar";root.lang=isEn?"en":"ar";root.dir=isEn?"ltr":"rtl";el("lang").lang=isEn?"ar":"en";document.title=isEn?"Ruby Music · Windows player":"Ruby Music · مشغّل الموسيقى لويندوز";for(const [id,txt] of Object.entries(isEn?en:ar))el(id).textContent=txt};
-</script>
+<a href="#install" id="guide"><span data-en="Installation and file verification">طريقة التثبيت والتحقّق من الملفات</span><svg><use href="#arrow"/></svg></a>
+</div>
+<div class="art" aria-hidden="true">
+<img src="brand/groove.webp" width="1254" height="1254" alt="" fetchpriority="high">
+<div class="signal" dir="ltr"><div class="pulse"><svg><use href="#radio"/></svg></div><div><b>Ruby Live</b><div id="wave"></div></div></div>
+</div>
+</section>
+<section class="features wrapper" aria-label="Ruby">
+<div><svg><use href="#radio"/></svg><div><h2>Ruby Live</h2><p data-en="Open a public room. You choose the music and control playback.">افتح جلسة عامة. إنت تختار الأغاني وتتحكّم بالتشغيل.</p></div></div>
+<div><svg><use href="#head"/></svg><div><h2 data-en="Private Jam">جلسة خاصة</h2><p data-en="Invite friends with a code. Let them add songs or share the controls.">ادعُ أصدقاءك بالكود وخلّيهم يضيفون أغاني أو يتحكّمون بالتشغيل.</p></div></div>
+<div><svg><use href="#eq"/></svg><div><h2 data-en="Your sound">صوت على ذوقك</h2><p data-en="Adjust the speed and reverb of each track in Studio.">من Studio غيّر سرعة كل أغنية واضبط الصدى على ذوقك.</p></div></div>
+</section>
+<section class="live wrapper" id="live">
+<div class="instructions">
+<div class="edition" dir="ltr"><b>RUBY LIVE</b><span></span>01</div>
+<h2 data-en="Listen together">اسمعوا سوا</h2>
+<p data-en="Open Jam inside Ruby, then choose how you want to listen.">افتح Jam داخل روبي، واختار شلون تحب تشارك.</p>
+<div class="toggle"><button type="button" aria-pressed="true" data-en="Host a room">أفتح جلسة</button><button type="button" aria-pressed="false" data-en="Join a host">أسمع ويا شخص</button></div>
+<div class="steps"><ol><li data-en="Play a track and open Jam. On Windows you can also press Ctrl + J.">شغّل أغنية وافتح Jam. على ويندوز تگدر تضغط Ctrl + J.</li><li data-en="Choose a nickname or leave it blank for a temporary name.">اكتب اسم عرض أو خلّيه فارغ حتى تاخذ اسم مؤقّت.</li><li data-en="Tap Go live. Anyone can listen until you tap End live.">اضغط Go live. أي شخص يگدر يسمع ويّاك لحد ما تضغط End live.</li></ol>
+<ol hidden><li data-en="In Jam, press Find people and wait a few seconds.">من Jam اضغط Find people وانتظر كم ثانية.</li><li data-en="Tap Listen beside the host you want. Your device plays the song in sync when available.">اضغط Listen يم الاسم اللي تختاره. إذا الأغنية متوفرة عندك، يشتغل الصوت بالتزامن.</li><li data-en="Use Leave to exit. If the list is empty, tap Refresh to search again.">اضغط Leave حتى تطلع. إذا القائمة فارغة، اضغط Refresh حتى تبحث من جديد.</li></ol></div>
+</div>
+<div class="demo" dir="ltr">
+<div class="mock"><div class="mocktop"><b>Jam</b><svg><use href="#head"/></svg></div>
+<div class="mockhead"><strong>Ruby Live</strong><small>Find people</small></div>
+<div class="mockrow"><i>S</i><span>SoKa</span><b id="previewAction">Go live</b></div>
+<div class="mockend"><span></span>Private Jam</div></div>
+<div class="caption" data-en="Interface preview">مثال توضيحي للواجهة</div>
+</div></section>
+<section class="faq wrapper" id="help"><h2 data-en="Help">المساعدة</h2><div>
+<details id="install"><summary data-en="How do I install Ruby?">شلون أثبّت روبي؟</summary>
+<p data-en="Windows 10/11 x64 • Close Ruby from the tray, extract the entire ZIP, then open Ruby.exe. Use No-Install.cmd for portable mode. The Windows application is unsigned.">ويندوز 10 أو 11 بنظام x64 • أغلق روبي من يم الساعة، وفك ضغط الملف بالكامل وشغّل Ruby.exe. للتشغيل بدون تثبيت اختار No-Install.cmd. ملف ويندوز غير موقّع رقمياً.</p>
+<p data-en="Android 8+ ARM64 • Open the downloaded APK to install it. This release uses a new signing key. A copy with another signature cannot be updated in place. Back up your data before removing an older copy.">أندرويد 8 وأحدث بمعالج ARM64 • افتح ملف APK بعد التنزيل. هالنسخة بتوقيع جديد، فما تتثبّت فوق نسخة بتوقيع مختلف. احفظ بياناتك قبل إزالة أي نسخة قديمة.</p>
+<div class="hash" dir="ltr"><strong>Windows ZIP · SHA-256</strong><div><code id="winHash">2d0913999b58b111a40d6c40db1d732a88cde5e26b408a0812e850217eba1c09</code><button type="button" data-copy="winHash" aria-label="Copy Windows SHA-256"><svg><use href="#copy"/></svg></button></div></div>
+<div class="hash" dir="ltr"><strong>Android APK · SHA-256</strong><div><code id="apkHash">932dee9fa54f8e35c59f56db95e4b6ca1f4fde605c672a0fc646565b7797fb34</code><button type="button" data-copy="apkHash" aria-label="Copy Android SHA-256"><svg><use href="#copy"/></svg></button></div></div><output aria-live="polite"></output>
+</details>
+<details><summary data-en="Who can see what I play?">منو يشوف شنو أسمع؟</summary><p data-en="You appear in Ruby Live only after choosing Go live. The public directory on ntfy.sh receives a nickname and public room ID. Listeners can see the track and playback position via the Liquify relay. End live closes the room. Display names are unverified.">تظهر بالدليل العام بس من تضغط Go live. دليل ntfy.sh العام يستلم اسم العرض ومعرّف الجلسة. المستمعين يشوفون الأغنية وتوقيت التشغيل عبر خادم Liquify. اضغط End live لإنهاء الجلسة. أسماء العرض غير موثّقة.</p><p data-en="Discord activity is a separate setting under Playback on Windows.">عرض الأغنية بالدسكورد إله إعداد منفصل بقسم Playback على ويندوز.</p></details>
+<details><summary data-en="Why can’t I hear a track?">ليش بعض الأغاني ما تشتغل عندي؟</summary><p data-en="Each device uses its own music sources. A local track may be matched by name. Availability depends on your region, account and connection. Discovery and playback can be affected by service limits.">كل جهاز يشغّل الموسيقى من مصادره. إذا الأغنية ملف محلي، روبي يحاول يلكاها بالاسم. توفّرها يعتمد على حسابك والمنطقة والاتصال. حدود الخدمات الخارجية ممكن تأثّر على البحث والتشغيل.</p></details>
+<details><summary data-en="How do I update from 1.6.8?">شلون أحدّث من 1.6.8؟</summary><p data-en="On Windows, open Settings → About, set Ruby website to https://rubymusic.top and select Save site, then Check now. Choose Update when offered. You can also download the ZIP above.">على ويندوز افتح Settings وبعدها About. بخانة Ruby website اكتب https://rubymusic.top واضغط Save site وبعدها Check now. اختار Update إذا ظهر، أو نزّل ملف ويندوز من أعلى الصفحة.</p></details>
+</div></section>
+</main>
+<footer class="wrapper"><a class="wordmark" href="#home"><img src="brand/ruby.png" width="390" height="130" alt="Ruby"></a><span dir="ltr">© 2026 Ruby Music · SoKa</span>
+<a href="updates/1.7.0/LICENSE" data-en="Licenses">الرخص</a>
+<a class="credit" href="https://discord.com/users/129402877071327232" target="_blank" rel="noopener noreferrer"><svg><use href="#discord"/></svg> SoKa · Discord <svg><use href="#arrow"/></svg></a></footer>
+<script src="ruby.js"></script>
+</body>
 </html>
