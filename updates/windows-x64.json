@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "app": "Ruby",
+  "platform": "windows-x64",
+  "version": "1.6.8",
+  "summary": "Desktop wallpaper with Styles, Liquid Flow, fitted artwork, full player and independent layout, lyrics and FPS controls",
+  "bytes": 78590976,
+  "sha256": "4054f79e74654d1266490d0f21426169493d81f6d3142fdc3a40bd55382721b1"
+}
