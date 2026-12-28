@@ -1,0 +1,36 @@
+name: Assemble Ruby 1.7.0 files
+on:
+  push:
+    branches: [ruby-release-1.7.0]
+    paths: ['.release/**']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == '3e6/rubymusic-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Reassemble the prebuilt packages and verify SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          win=Ruby-1.7.0-Windows-x64.zip
+          exe=updates/1.7.0/Ruby.exe
+          apk=Ruby-1.7.0-Android-arm64.apk
+          cat .release/windows-??? > "$win"
+          echo "2d0913999b58b111a40d6c40db1d732a88cde5e26b408a0812e850217eba1c09  $win" | sha256sum -c -
+          mkdir -p updates/1.7.0
+          unzip -p "$win" Ruby/Ruby.exe > "$exe"
+          echo "de64ebd6d6c215a9d773d957cf60310dc116870b19f32c1526ddc95126e2df9e  $exe" | sha256sum -c -
+          git add -- "$win" "$exe"
+          if test -f .release/android-000; then
+            cat .release/android-??? > "$apk"
+            sha256sum -c .release/android.sha256
+            git add -- "$apk"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Verify and assemble Ruby 1.7.0 release files"
+          git push origin HEAD:refs/heads/ruby-release-1.7.0
