@@ -2,8 +2,8 @@
   "schema": 1,
   "app": "Ruby",
   "platform": "windows-x64",
-  "version": "1.7.1",
-  "summary": "Updates now use rubymusic.top exclusively. The custom website field and Save site button have been removed.",
-  "bytes": 78838272,
-  "sha256": "3ab41cf41de0ae6b7c7d954b86499eb176bd8b3c9aac7a68053741224e9f2051"
+  "version": "1.7.2",
+  "summary": "New stereo reverb for Plate, Hall, Arena and Cavern. Try Abyss in Studio with a 12 s tail, adjustable up to 18 s.",
+  "bytes": 78852608,
+  "sha256": "b2e3f7ba9b7aece842bc0551f5e762a546632c8e146427cbf89a8d7d836f5a1e"
 }

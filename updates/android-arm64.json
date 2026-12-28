@@ -2,8 +2,8 @@
   "schema": 1,
   "app": "Ruby",
   "platform": "android-arm64",
-  "version": "1.7.0",
-  "summary": "Ruby Live public rooms, one-tap listening and a private Jam option for friends.",
-  "bytes": 76732219,
-  "sha256": "932dee9fa54f8e35c59f56db95e4b6ca1f4fde605c672a0fc646565b7797fb34"
+  "version": "1.7.2",
+  "summary": "New stereo reverb for Plate, Hall, Arena and Cavern. Try Abyss in Studio with a 12 s tail, adjustable up to 18 s.",
+  "bytes": 76695355,
+  "sha256": "bb3116c57cf3a5f94916b4848f311680e0f977a372ce4554d01190329fd51f8c"
 }
