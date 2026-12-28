@@ -26,7 +26,7 @@ jobs:
           echo "de64ebd6d6c215a9d773d957cf60310dc116870b19f32c1526ddc95126e2df9e  $exe" | sha256sum -c -
           git add -- "$win" "$exe"
           if test -f .release/android-000; then
-            cat .release/android-??? > "$apk"
+            cat .release/android-??? | zstd -qdc > "$apk"
             sha256sum -c .release/android.sha256
             git add -- "$apk"
           fi
