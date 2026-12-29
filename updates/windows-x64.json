@@ -2,8 +2,8 @@
   "schema": 1,
   "app": "Ruby",
   "platform": "windows-x64",
-  "version": "1.7.2",
-  "summary": "New stereo reverb for Plate, Hall, Arena and Cavern. Try Abyss in Studio with a 12 s tail, adjustable up to 18 s.",
-  "bytes": 78852608,
-  "sha256": "b2e3f7ba9b7aece842bc0551f5e762a546632c8e146427cbf89a8d7d836f5a1e"
+  "version": "2.3.0",
+  "summary": "Friends hear your reverb, 8D and slowed sound with you, and slowed songs stay in time.",
+  "bytes": 83159552,
+  "sha256": "03515c6d107cf8a1610180e417ead0c500f0dbd60cb3fc3f2075b3535644eca2"
 }
