@@ -2,8 +2,8 @@
   "schema": 1,
   "app": "Ruby",
   "platform": "android-arm64",
-  "version": "2.3.0",
-  "summary": "Friends hear your reverb, 8D and slowed sound with you, and slowed songs stay in time.",
-  "bytes": 103884686,
-  "sha256": "f53065d48cffa960505d4d08cb9842011414255c84686ffee9bcf5aa18dc5ced"
+  "version": "2.3.1",
+  "summary": "Open FX from the mini player or beside the volume slider. Control 8D, reverb, speed and EQ on Android.",
+  "bytes": 104003470,
+  "sha256": "2d24f85f189039983ea9db555381411dfacd24b5bedc8f053d521cbca68974d1"
 }
