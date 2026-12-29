@@ -1,288 +1,155 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- (YouTube's player wants to know the site it is on. The code after # is never part of that.) -->
-<meta name="referrer" content="strict-origin">
+<!-- (The code after # never leaves the browser.) -->
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.youtube.com; frame-src https://www.youtube.com; connect-src wss://ruby-jam.77hogh.workers.dev; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#151115">
-<meta name="apple-mobile-web-app-title" content="Ruby">
-<link rel="apple-touch-icon" href="/brand/ruby.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#080709">
 <link rel="icon" href="/brand/mark.png">
-<title>Ruby · Listen along</title>
+<link rel="stylesheet" href="/fonts.css">
+<title>Ruby · Jam</title>
 <style>
-  :root { color-scheme: dark; --rose: #ff638a; --ink: #210e17; --soft: #ffffffb0; --box: #ffffff12; --line: #ffffff1f; }
+  :root { color-scheme: dark; --f: #fbfaf9; --dim: #b9b1b8; --line: #ffffff20; --r: #ff344e; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body { margin: 0; min-height: 100vh; min-height: 100dvh; background: #151115 radial-gradient(120% 60% at 20% 0%, #5a1a30 0%, #15111500 70%) no-repeat; color: #fff; font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
-  main { width: 100%; max-width: 460px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; min-height: 100vh; min-height: 100dvh; }
-  #door { margin: auto 0; display: flex; flex-direction: column; gap: 14px; text-align: center; }
-  h1 { margin: 0; font-size: 30px; line-height: 1.25; letter-spacing: -.4px; }
-  p { margin: 0; color: var(--soft); }
-  input { width: 100%; font: inherit; color: #fff; background: var(--box); border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; }
-  input::placeholder { color: #ffffff8c; }
-  button, a.button { font: 650 17px/1.3 system-ui, "Segoe UI", sans-serif; padding: 15px 22px; border: 0; border-radius: 14px; background: var(--box); color: #fff; cursor: pointer; text-decoration: none; text-align: center; display: block; }
-  .main { background: var(--rose) !important; color: var(--ink) !important; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  #code { direction: ltr; text-align: center; font: 700 30px ui-monospace, monospace; letter-spacing: 3px; color: var(--rose); user-select: all; -webkit-user-select: all; }
-  #type { direction: ltr; text-align: center; text-transform: uppercase; letter-spacing: 3px; font-weight: 700; }
-  a { color: #ff9db6; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  header h1 { font-size: 21px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  header p { font-size: 14px; }
-  header button { padding: 9px 15px; font-size: 14px; color: #ff9db6; flex: none; }
-  #screen { position: relative; aspect-ratio: 16 / 9; min-height: 200px; border-radius: 18px; overflow: hidden; background: #0b080b; border: 1px solid var(--line); }
-  #screen iframe, #tv { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  #none { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; padding: 18px; text-align: center; background: #0b080b; }
-  #title { font-size: 20px; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
-  #sync { font-size: 14px; font-weight: 600; color: var(--rose); }
-  #chat { flex: 1; min-height: 130px; max-height: 38vh; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; background: var(--box); border-radius: 16px; padding: 12px 14px; }
-  #chat div { overflow-wrap: anywhere; font-size: 15px; line-height: 1.45; }
-  #chat b { color: #ff9db6; font-weight: 650; margin-inline-end: 7px; }
-  #say { display: flex; gap: 8px; }
-  #say button { padding: 12px 18px; font-size: 15px; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; background: #080709 radial-gradient(ellipse 90% 46% at 50% 0%, #4d0a18 0%, transparent 74%) no-repeat; color: var(--f); font: 16px/1.75 Alexandria, "Segoe UI", system-ui, sans-serif; padding: calc(20px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)); }
+  h1, p { margin: 0; }
+  header { width: 100%; max-width: 460px; display: flex; align-items: center; justify-content: space-between; }
+  header img { display: block; width: 88px; height: auto; }
+  main { width: 100%; max-width: 460px; margin: auto 0; padding: 26px 0; display: flex; flex-direction: column; gap: 16px; }
+  .top { text-align: center; margin-bottom: 6px; }
+  h1 { font-size: 30px; line-height: 1.4; font-weight: 800; }
+  html[lang=en] h1 { letter-spacing: -.03em; }
+  .top p { color: var(--dim); }
+  button, a.button { font: inherit; font-weight: 700; border: 0; border-radius: 16px; cursor: pointer; text-decoration: none; text-align: center; display: block; color: var(--f); background: #ffffff12; }
+  .main { background: linear-gradient(110deg, #f12443, #d6082a) !important; padding: 17px 20px; font-size: 18px !important; box-shadow: 0 10px 36px #f1113929; }
+  .main:hover { background: #fa2446 !important; }
+  .plain { padding: 14px 20px; border: 1px solid var(--line) !important; }
+  .plain:hover { background: #ffffff1f; }
+  :focus-visible { outline: 3px solid #ff9db0; outline-offset: 3px; }
+  #ticket { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 18px; background: #ffffff0a; padding: 12px 12px 12px 18px; direction: ltr; }
+  #code { font: 700 27px/1.2 ui-monospace, Consolas, monospace; letter-spacing: 3px; user-select: all; -webkit-user-select: all; white-space: nowrap; }
+  #copy { padding: 10px 16px; font-size: 14px; flex: none; min-width: 84px; }
+  #type { width: 100%; font: 700 24px ui-monospace, Consolas, monospace; letter-spacing: 3px; text-transform: uppercase; text-align: center; direction: ltr; color: var(--f); background: #ffffff0a; border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px; }
+  #type::placeholder { color: #ffffff59; }
+  #state { min-height: 28px; text-align: center; font-weight: 600; font-size: 15px; color: #ff96a7; }
+  #help { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: #ffffff08; display: flex; flex-direction: column; gap: 12px; }
+  #help b { font-size: 16px; }
+  #help ol { margin: 0; padding-inline-start: 22px; color: var(--dim); font-size: 15px; display: grid; gap: 7px; }
+  #help ol::marker, #help li::marker { color: var(--r); font-weight: 700; }
+  #lang { padding: 7px 15px; font-size: 13px; font-weight: 600; border-radius: 22px; border: 1px solid var(--line); }
 </style>
 </head>
 <body>
+<header><a href="https://rubymusic.top" aria-label="Ruby"><img src="/brand/ruby.png" alt="Ruby"></a><button id="lang" type="button"></button></header>
 <main>
-  <section id="door">
-    <h1>Listen along</h1>
-    <p id="what"></p>
-    <div id="code" hidden></div>
-    <input id="type" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" hidden>
-    <input id="name" maxlength="22" autocomplete="nickname">
-    <a class="button main" id="app" hidden></a>
-    <button id="here" type="button"></button>
-    <p id="note"></p>
-    <a href="https://rubymusic.top/#download" id="get"></a>
-  </section>
-  <section id="room" hidden style="display:contents">
-    <header><div style="min-width:0"><h1 id="host">Ruby</h1><p id="people"></p></div><button id="leave" type="button"></button></header>
-    <div id="screen"><div id="tv"></div><div id="none" hidden><p id="why"></p><a class="button" id="find" target="_blank" rel="noopener"></a></div></div>
-    <div><div id="title" dir="auto"></div><p id="artist" dir="auto"></p><div id="sync" role="status"></div></div>
-    <div id="chat" aria-live="polite"></div>
-    <form id="say"><input id="line" maxlength="240" autocomplete="off" dir="auto"><button type="submit"></button></form>
+  <div class="top"><h1 id="title"></h1><p id="what"></p></div>
+  <div id="ticket" hidden><span id="code"></span><button id="copy" class="plain" type="button"></button></div>
+  <input id="type" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD 2345" hidden>
+  <button id="open" class="main" type="button"></button>
+  <p id="state" role="status"></p>
+  <section id="help" hidden>
+    <b id="helptitle"></b>
+    <ol><li id="one"></li><li id="two"></li><li id="three"></li></ol>
+    <a class="button plain" id="get" href="https://rubymusic.top/#download"></a>
   </section>
 </main>
 <script>
 "use strict";
-// Ruby in a browser: a guest in someone's room, for phones and people without Ruby. The room
-// is the relay's (relay/worker.js); the music is YouTube's own player, kept beside the host's.
-var RELAY = "wss://ruby-jam.77hogh.workers.dev";
-var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-if (local && new URLSearchParams(location.search).get("relay")) RELAY = new URLSearchParams(location.search).get("relay");
-
-var ar = /^ar\b/i.test(navigator.language || "");
-var T = ar ? {
-  what: "اسمع وياه نفس الأغنية بنفس اللحظة.", ask: "اكتب كود الجلسة حتى تسمع وياهم.", name: "اسمك (اختياري)", app: "افتح Ruby", here: "اسمع هنا", code: "ABCD 2345",
-  note: "الصوت يجي من مشغّل YouTube. خلي الصفحة مفتوحة.", get: "ما عندك Ruby؟ نزّله", bad: "الكود 8 حروف وأرقام.", leave: "خروج", send: "إرسال", line: "اكتب رسالة…",
-  one: "انت والمضيف", many: function (n) { return n + " أشخاص"; }, wait: "جاي يتصل…", lost: "انقطع الاتصال، جاي يرجع…", gone: "الجلسة انتهت أو امتلأت. اطلب رابط جديد.", over: "المضيف أنهى الجلسة.", removed: "المضيف طلّعك من الجلسة.",
-  sync: "متزامن ✓", catching: "جاي يلحّق…", paused: "المضيف موقّف الأغنية", tap: "اضغط على الفيديو حتى يبدي الصوت", idle: "المضيف ما مشغّل شي هسه.",
-  no: "هالأغنية من Spotify أو من جهاز المضيف، وما تشتغل بالمتصفح.", ban: "YouTube ما يسمح بهالأغنية خارج موقعه.", find: "دوّرها بـ YouTube", open: "افتحها بـ YouTube", yt: "ما كدر يوصل لـ YouTube.", room: "جلسة "
-} : {
-  what: "Hear the same moment of the same song.", ask: "Type a room's code to listen with them.", name: "Your name (optional)", app: "Open Ruby", here: "Listen here", code: "ABCD 2345",
-  note: "The sound comes from YouTube's player. Keep this page open.", get: "Get Ruby", bad: "A code has 8 letters and digits.", leave: "Leave", send: "Send", line: "Say something…",
-  one: "You and the host", many: function (n) { return n + " people"; }, wait: "Connecting…", lost: "Connection lost. Trying again…", gone: "This room is over or full. Ask for a new link.", over: "The host ended the room.", removed: "The host removed you.",
-  sync: "In sync ✓", catching: "Catching up…", paused: "Paused by the host", tap: "Tap the video to start the sound", idle: "The host isn't playing anything right now.",
-  no: "This song is from Spotify or the host's own files, and can't play in a browser.", ban: "YouTube doesn't let this song play outside its site.", find: "Look for it on YouTube", open: "Open it on YouTube", yt: "Couldn't reach YouTube.", room: ""
+// An invitation to a Jam: opens Ruby, which goes straight in. Where Ruby doesn't open, the
+// code is already copied and the page says what to do with it.
+var WORDS = {
+  ar: {
+    lang: "English", title: "انعزمت لجلسة على Ruby", what: "تسمعون نفس الأغنية بنفس اللحظة.",
+    askTitle: "ادخل جلسة", ask: "اكتب الكود اللي وصلك.", open: "افتح Ruby وادخل", again: "جرّب مرة ثانية",
+    copy: "انسخ", copied: "انتسخ ✓", going: "جاي ينفتح Ruby…", opened: "انفتح Ruby، كمّل هناك.", bad: "الكود 8 حروف وأرقام.",
+    help: "ما انفتح Ruby؟", one: "نزّل آخر إصدار من Ruby وشغّله مرة وحدة.", two: "ارجع لهاي الصفحة واضغط الزر.",
+    three: "أو افتح Jam داخل Ruby والصق الكود بخانة Join a friend.", get: "نزّل Ruby",
+    none: "Ruby يشتغل على ويندوز وأندرويد", noneOne: "افتح هالرابط من كمبيوتر ويندوز أو جهاز أندرويد.", noneTwo: "أو انسخ الكود واكتبه هناك داخل Jam."
+  },
+  en: {
+    lang: "العربية", title: "You're invited to a Jam", what: "Hear the same song at the same moment.",
+    askTitle: "Join a Jam", ask: "Type the code you were given.", open: "Open Ruby and join", again: "Try again",
+    copy: "Copy", copied: "Copied ✓", going: "Opening Ruby…", opened: "Ruby is open. Carry on there.", bad: "A code has 8 letters and digits.",
+    help: "Ruby didn't open?", one: "Get the latest Ruby and start it once.", two: "Come back to this page and press the button.",
+    three: "Or open Jam in Ruby and paste the code under Join a friend.", get: "Get Ruby",
+    none: "Ruby runs on Windows and Android", noneOne: "Open this link on a Windows computer or an Android phone.", noneTwo: "Or copy the code and type it there, in Jam."
+  }
 };
-if (ar) { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
-
 var $ = function (id) { return document.getElementById(id); };
-var show = function (id, on) { $(id).hidden = !on; };
 var CODE = /^[A-HJ-NP-Z2-9]{8}$/;
-var clean = function (s) { return String(s).toUpperCase().replace(/[\s-]/g, ""); };
-// Someone else's words: one line, nothing that turns or hides what's around it.
-var plain = function (s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); };
+// (A whole link pasted into the field counts too.)
+var clean = function (s) { return String(s).split(/#|c=/).pop().toUpperCase().replace(/[\s-]/g, ""); };
+var spaced = function (c) { return c.slice(0, 4) + " " + c.slice(4); };
 
-// ---- the door
 var code = clean(location.hash.slice(1)), linked = CODE.test(code);
-function door(word) {
-  show("door", true); show("room", false); $("room").style.display = "none";
-  $("what").textContent = word || (linked ? T.what : T.ask);
-  show("code", linked); show("type", !linked);
-  if (linked) $("code").textContent = code.slice(0, 4) + " " + code.slice(4);
-  var windows = /Windows/.test(navigator.userAgent) && linked;
-  show("app", windows);
-  if (windows) $("app").href = "ruby://jam?c=" + code;
-  $("here").classList.toggle("main", !windows);
-}
-$("type").placeholder = T.code; $("name").placeholder = T.name; $("app").textContent = T.app; $("here").textContent = T.here; $("note").textContent = T.note; $("get").textContent = T.get;
-$("leave").textContent = T.leave; $("line").placeholder = T.line; $("say").querySelector("button").textContent = T.send;
-try { $("name").value = localStorage.getItem("name") || ""; } catch (e) {}
-door();
-// (There is no Ruby for iPhone and iPad: this page is it.)
-if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) show("get", false);
-window.onhashchange = function () { location.reload(); };
+var agent = navigator.userAgent, android = /Android/.test(agent), here = android || /Windows/.test(agent);
+var saved = ""; try { saved = localStorage.getItem("lang") || ""; } catch (e) {}
+var lang = saved === "ar" || saved === "en" ? saved : /^ar\b/i.test(navigator.language || "") ? "ar" : "en";
+var T, tried = false, said = "", waiting = 0;
 
-$("here").onclick = function () {
-  if (!linked) { code = clean($("type").value); if (!CODE.test(code)) { $("what").textContent = T.bad; $("type").focus(); return; } }
-  var name = plain($("name").value, 22);
-  try { localStorage.setItem("name", name); } catch (e) {}
-  enter(name || "Listener " + (1000 + Math.floor(Math.random() * 9000)));
-};
-
-// ---- the room
-var ws, run = 0, state = null, chat = new Map(), clock = null, beat, tries = 0, been = false, id = "";
-var now = function () { return Date.now() + (clock ? clock.off : 0); };
-var send = function (m) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
-
-function enter(name) {
-  id = Array.from(crypto.getRandomValues(new Uint8Array(8)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-  state = null; clock = null; chat.clear(); draw(); tries = 0; been = false;
-  show("door", false); show("room", true); $("room").style.display = "contents";
-  $("host").textContent = "Ruby"; $("people").textContent = T.wait; $("title").textContent = $("artist").textContent = $("sync").textContent = "";
-  tv(); connect(name, ++run);
-}
-function out(word) {
-  run++; clearInterval(beat); if (ws) ws.close(); ws = null; state = null;
-  if (player && ready) player.stopVideo();
-  loaded = ""; door(word);
-}
-$("leave").onclick = function () { out(); };
-
-function connect(name, mine) {
-  var s = ws = new WebSocket(RELAY + "/room/" + code + "?id=" + id + "&name=" + encodeURIComponent(name));
-  s.onopen = function () {
-    if (mine !== run) return s.close();
-    been = true; tries = 0;
-    send({ t: "listening", on: true });
-    var n = 0, ping = function () { send({ t: "ping", c: Date.now() }); };
-    clearInterval(beat); ping();
-    beat = setInterval(function () { if (++n < 8 || n % 25 === 0) ping(); }, 200);
-  };
-  s.onmessage = function (e) { if (mine === run) { var m; try { m = JSON.parse(e.data); } catch (x) { return; } if (m) got(m); } };
-  s.onclose = function (e) {
-    if (mine !== run) return;
-    clearInterval(beat);
-    if (e.code === 4001) return out(T.over);
-    if (e.code === 4003) return out(T.removed);
-    // (A browser isn't told why it was turned away.)
-    if (++tries > (been ? 12 : 2)) return out(T.gone);
-    $("people").textContent = been ? T.lost : T.wait;
-    setTimeout(function () { if (mine === run) connect(name, mine); }, Math.min(tries, 5) * 1000);
-  };
-}
-
-function got(m) {
-  if (m.t === "pong") {
-    // The quickest round trip says best what the relay's clock shows.
-    var here = Date.now(), trip = here - m.c;
-    if (trip >= 0 && isFinite(m.s) && (!clock || trip <= clock.trip + 5)) clock = { trip: trip, off: m.s - (m.c + trip / 2) };
-    else if (clock) clock.trip += 5;
-  } else if (m.t === "people" && Array.isArray(m.people)) {
-    var host = m.people.find(function (p) { return p.host; }), who = host ? plain(host.name, 24) : "";
-    $("host").textContent = who && who !== "Host" ? (ar ? T.room + who : who + "'s room") : "Ruby";
-    $("people").textContent = m.people.length <= 2 ? T.one : T.many(m.people.length);
-  } else if ((m.t === "state" || m.t === "welcome") && m.state) {
-    state = m.state;
-    (Array.isArray(state.chat) ? state.chat.slice(0, 25) : []).forEach(function (l) { if (l && Number.isInteger(l.id)) chat.set(l.id, l); });
-    while (chat.size > 200) chat.delete(chat.keys().next().value);
-    show("say", state.talk === true);
-    draw(); song(); follow();
-  } else if (m.t === "over") out(T.over);
-  else if (m.t === "removed") out(T.removed);
-}
-
+function state(word) { said = word; $("state").textContent = word ? T[word] : ""; }
 function draw() {
-  var box = $("chat"), low = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
-  box.textContent = "";
-  Array.from(chat.values()).sort(function (a, b) { return a.id - b.id; }).forEach(function (l) {
-    var text = plain(l.text, 240);
-    if (!text) return;
-    var d = document.createElement("div"), b = document.createElement("b");
-    d.dir = "auto"; b.textContent = plain(l.name, 24); d.append(b, text); box.append(d);
-  });
-  if (low) box.scrollTop = box.scrollHeight;
+  T = WORDS[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $("lang").textContent = T.lang;
+  $("title").textContent = linked ? T.title : T.askTitle; $("what").textContent = linked ? T.what : T.ask;
+  $("ticket").hidden = !linked; $("type").hidden = linked;
+  if (linked) $("code").textContent = spaced(code);
+  $("type").setAttribute("aria-label", T.askTitle);
+  $("copy").textContent = T.copy; $("copy").classList.toggle("main", false);
+  $("open").hidden = !here; $("open").textContent = tried ? T.again : T.open;
+  $("help").hidden = here && !tried;
+  $("helptitle").textContent = here ? T.help : T.none;
+  $("one").textContent = here ? T.one : T.noneOne; $("two").textContent = here ? T.two : T.noneTwo;
+  $("three").textContent = T.three; $("three").hidden = !here;
+  $("get").textContent = T.get; $("get").hidden = !here;
+  $("type").hidden = linked || !here;
+  state(said);
 }
-$("say").onsubmit = function (e) {
-  e.preventDefault();
-  var text = plain($("line").value, 240);
-  if (text) { send({ t: "ask", ask: { say: text } }); $("line").value = ""; }
+
+function copy(done) {
+  if (navigator.clipboard) navigator.clipboard.writeText(spaced(code)).then(done, function () {});
+}
+$("copy").onclick = function () {
+  copy(function () { $("copy").textContent = T.copied; setTimeout(function () { $("copy").textContent = T.copy; }, 1600); });
 };
 
-// ---- the music
-var player = null, ready = false, loaded = "", banned = "", settle = 0, sought = 0, lead = 0, urged = 0, blocked = false, asked = "";
-var video = function (t) { var m = /^ytmusic:track:([\w-]{11})$/.exec(t && t.uri || ""); return m ? m[1] : ""; };
-var artist = function (t) { return Array.isArray(t.artists) ? t.artists.map(function (a) { return plain(a && a[0], 80); }).filter(Boolean).join(", ") : ""; };
+// Ruby came to the front: this page lost the focus, or isn't seen any more.
+function left() { if (waiting) { clearTimeout(waiting); waiting = 0; state("opened"); } }
+window.addEventListener("blur", left);
+document.addEventListener("visibilitychange", function () { if (document.hidden) left(); });
 
-function tv() {
-  if (player || window.onYouTubeIframeAPIReady) return;
-  window.onYouTubeIframeAPIReady = function () {
-    player = new YT.Player("tv", {
-      width: "100%", height: "100%", playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0, origin: location.origin },
-      events: {
-        onReady: function () { ready = true; follow(); },
-        onStateChange: function (e) { if (e.data === 1) blocked = false; },
-        onAutoplayBlocked: function () { blocked = true; },
-        onError: function (e) { if (loaded && [2, 5, 100, 101, 150, 153].indexOf(e.data) >= 0) { banned = loaded; song(); } }
-      }
-    });
-  };
-  var s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  s.onerror = function () { s.remove(); window.onYouTubeIframeAPIReady = null; $("sync").textContent = T.yt; };
-  document.head.append(s);
+function go() {
+  clearTimeout(waiting);
+  state("going");
+  waiting = setTimeout(function () { waiting = 0; tried = true; state(""); draw(); }, 2500);
+  location.href = "ruby://jam?c=" + code;
 }
-
-// What plays, in words, and what to do when it can't be heard here.
-function song() {
-  var t = state && state.track, v = video(t);
-  $("title").textContent = t ? plain(t.title, 200) : ""; $("artist").textContent = t ? artist(t) : "";
-  var why = !t ? T.idle : !v ? T.no : v === banned ? T.ban : "";
-  show("none", !!why); $("why").textContent = why; show("find", !!t && !!why);
-  if (t && why) {
-    $("find").textContent = v ? T.open : T.find;
-    $("find").href = v ? "https://www.youtube.com/watch?v=" + v : "https://www.youtube.com/results?search_query=" + encodeURIComponent(plain(t.title, 200) + " " + artist(t));
+$("open").onclick = function () {
+  if (!linked) {
+    code = clean($("type").value);
+    if (!CODE.test(code)) { state("bad"); $("type").focus(); return; }
   }
-  if (why) $("sync").textContent = "";
-}
-
-// How fast the host's song goes (slowed, sped up).
-function rate() { var r = Number(state.rate); return r >= 0.5 && r <= 2 ? r : 1; }
-
-// Where the host is in the song (ms).
-function want() {
-  var p = Number(state.pos) || 0;
-  if (state.playing) p += Math.max(0, now() - Number(state.at)) * rate();
-  return state.track.duration_ms > 0 ? Math.min(p, state.track.duration_ms) : p;
-}
-
-function follow() {
-  if (!state || !ready || !clock) return;
-  var v = video(state.track), t = Date.now();
-  if (!v || v === banned) { if (loaded) { loaded = ""; player.stopVideo(); } return; }
-  if (v !== loaded) {
-    loaded = v; settle = t + 2500; sought = t; urged = t;
-    var from = { videoId: v, startSeconds: (want() + (state.playing ? lead : 0)) / 1000 };
-    if (state.playing) player.loadVideoById(from); else player.cueVideoById(from);
-    $("sync").textContent = T.catching;
-    return;
-  }
-  var on = player.getPlayerState();
-  if (!state.playing) { if (on === 1 || on === 3) player.pauseVideo(); $("sync").textContent = T.paused; return; }
-  if (on !== 1) {
-    // (Not started: a phone may want a touch on the video itself first.)
-    if (on !== 3 && on !== 0 && t - urged > 3000) { urged = t; settle = t + 2500; player.playVideo(); }
-    $("sync").textContent = blocked || (on !== 3 && on !== 0 && t - sought > 5000) ? T.tap : on === 0 ? "" : T.catching;
-    return;
-  }
-  // (YouTube's player may not know the speed asked for: then it's kept near, with fewer jumps.)
-  if (asked !== v + rate()) { asked = v + rate(); player.setPlaybackRate(rate()); }
-  if (t < settle) return;
-  var slack = Math.abs(player.getPlaybackRate() - rate()) > 0.01 ? 5000 : 500;
-  var apart = player.getCurrentTime() * 1000 - want();
-  if (Math.abs(apart) < slack) { $("sync").textContent = Math.abs(apart) < 500 ? T.sync : T.catching; return; }
-  $("sync").textContent = T.catching;
-  // A jump lands late by what the player needs to start again: the next one allows for it.
-  if (t - sought < 12000 && Math.abs(apart) < 4000) lead = Math.max(-500, Math.min(4000, lead - apart));
-  sought = t; settle = t + 2500;
-  player.seekTo(Math.max(0, want() + lead) / 1000, true);
-}
-setInterval(follow, 500);
-document.addEventListener("visibilitychange", function () { if (!document.hidden) { settle = 0; follow(); } });
+  copy(function () {});
+  go();
+  // (Pressed: help is one look away, also when a browser's own question hid that nothing opened.)
+  tried = true; $("help").hidden = false;
+};
+$("type").onkeydown = function (e) { if (e.key === "Enter") $("open").click(); };
+$("lang").onclick = function () {
+  lang = lang === "ar" ? "en" : "ar";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  draw();
+};
+window.onhashchange = function () { location.reload(); };
+draw();
+// A computer with Ruby opens it by itself, once the page stands (leaving for Ruby stops
+// whatever is still loading). A phone's browser wants a tap first.
+if (linked && here && !android) window.addEventListener("load", function () { setTimeout(go, 300); });
 </script>
 </body>
 </html>
