@@ -1,0 +1,26 @@
+name: Verify Android 2.3.1
+on:
+  push:
+    branches: [ruby-release-2.3.1-android]
+    paths: ['.release/**']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == '3e6/rubymusic-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Assemble the signed Android package
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=Ruby-2.3.1-Android-arm64.apk
+          cat .release/android-??? | zstd -qdc > "$apk"
+          echo '2d24f85f189039983ea9db555381411dfacd24b5bedc8f053d521cbca68974d1  Ruby-2.3.1-Android-arm64.apk' | sha256sum -c -
+          git add -- "$apk"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Verify and assemble Ruby 2.3.1 Android"
+          git push origin HEAD:refs/heads/ruby-release-2.3.1-android
