@@ -1,0 +1,42 @@
+name: Assemble Ruby 2.3.0 packages
+on:
+  push:
+    branches: [ruby-release-2.3.0]
+    paths: ['.release/**']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == '3e6/rubymusic-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Verify prebuilt packages and the single-file Windows archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          win=Ruby-2.3.0-Windows-x64.rar
+          exe=updates/2.3.0/Ruby.exe
+          apk=Ruby-2.3.0-Android-arm64.apk
+          if ! test -f "$exe"; then
+            cat .release/windows-??? > "$win"
+            echo '8c165c0e676124972c1f94713f4bab0af5a19c974f2e1ecde329c388921805e1  Ruby-2.3.0-Windows-x64.rar' | sha256sum -c -
+            curl -fsSL --retry 2 https://www.rarlab.com/rar/rarlinux-x64-730.tar.gz -o "$RUNNER_TEMP/rar.tar.gz"
+            echo "34831e28e6171ec02c2c099d84062740160835db0b81c9a4935d472163bfa3da  $RUNNER_TEMP/rar.tar.gz" | sha256sum -c -
+            tar -xf "$RUNNER_TEMP/rar.tar.gz" -C "$RUNNER_TEMP" rar/unrar
+            test "$("$RUNNER_TEMP/rar/unrar" lb -p- "$win")" = "Ruby.exe"
+            mkdir -p updates/2.3.0
+            "$RUNNER_TEMP/rar/unrar" p -inul -p- "$win" Ruby.exe > "$exe"
+            echo '03515c6d107cf8a1610180e417ead0c500f0dbd60cb3fc3f2075b3535644eca2  updates/2.3.0/Ruby.exe' | sha256sum -c -
+            git add -- "$win" "$exe"
+          fi
+          if test -f .release/android-000; then
+            cat .release/android-??? | zstd -qdc > "$apk"
+            sha256sum -c .release/android.sha256
+            git add -- "$apk"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Verify and assemble Ruby 2.3.0 files"
+          git push origin HEAD:refs/heads/ruby-release-2.3.0
