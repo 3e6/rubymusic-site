@@ -19,7 +19,6 @@ const toggles=all('.toggle button');
 toggles.forEach((btn,i)=>btn.onclick=()=>{
   toggles.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
   all('.steps ol').forEach((l,n)=>l.hidden=n!==i);
-  one('#previewAction').textContent=i?'Listen':'Go live';
 });
 function expandGuide(){if(location.hash==='#install') one('#install').open=true;}
 window.addEventListener('hashchange',expandGuide);
@@ -37,7 +36,22 @@ for (const btn of all('[data-copy]')) btn.onclick=async()=>{
     one('output').textContent=root.lang==='en'?'Selected. Copy the text manually.':'تم التحديد. انسخ النص يدوياً.';
   }
 };
-[3,5,9,14,6,12,18,9,14,7,6,15,12,5,10,17,13,7,12,8,5,3].forEach((v,i)=>{
- const bar=document.createElement('i');bar.style.setProperty('--h',v+'px');
- bar.style.setProperty('--d',-(i*7%19)/10+'s');one('#wave').append(bar);
-});
+// A theme recolours the page, and the record goes into its sleeve and comes out in the new colour.
+const stage=one('#stage'),dots=all('[data-theme]'),bar=one('meta[name=theme-color]');
+const pics=k=>({pc:`shots/pc-${k}.webp`,modern:`shots/modern-${k}.webp`,original:`shots/original-${k}.webp`});
+const load=src=>{const i=new Image();i.src=src;return i.decode().catch(()=>{})};
+const small=matchMedia('(max-width:700px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let turn=0;
+async function wear(k){
+  const mine=++turn,p=pics(k);
+  dots.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===k)));
+  stage.classList.add('in');
+  await Promise.all([load(small.matches?p.modern:p.pc),new Promise(r=>setTimeout(r,still.matches?0:420))]);
+  if(mine!==turn) return;
+  root.dataset.look=k;
+  one('#stage source').srcset=p.modern;one('#sleeve').src=p.pc;
+  one('#original').src=p.original;one('#modern').src=p.modern;
+  bar.content=getComputedStyle(root).getPropertyValue('--bg').trim();
+  stage.classList.remove('in');
+}
+dots.forEach(b=>b.onclick=()=>wear(b.dataset.theme));

@@ -3,26 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080709">
+<meta name="theme-color" content="#1b060c">
 <meta name="description" content="حمّل Ruby Music لويندوز وأندرويد. شغّل موسيقاك واسمع ويّا أصدقائك بضغطة من داخل التطبيق.">
 <meta property="og:title" content="Ruby Music · Windows 3.1.0 · Android 3.1.0">
-<meta property="og:image" content="https://rubymusic.top/brand/groove.webp">
+<meta property="og:image" content="https://rubymusic.top/brand/og.jpg">
 <meta property="og:url" content="https://rubymusic.top/">
 <link rel="canonical" href="https://rubymusic.top/">
 <link rel="icon" href="brand/mark.png">
 <link rel="preload" as="font" type="font/woff2" href="brand/arabic.woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="ruby.css">
+<link rel="stylesheet" href="ruby.css?v=3">
 <title>Ruby Music • حمّل روبي لويندوز وأندرويد</title>
-<style>
-#download{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:500px}
-.release-note{display:flex;align-items:center;gap:9px;padding:12px 15px;border:1px dashed #ffffff36;border-radius:15px;background:#ffffff04;font-size:13px;color:#e2dbe1}
-.release-note svg{color:#c1b6c0}
-.release-note b{font-weight:600}
-.release-note small{margin-inline-start:auto;padding:4px 9px;color:#ff91a2;background:#ff344e1a;border-radius:20px;font-size:11px;font-weight:600}
-@media(max-width:535px){.release-note{padding:10px 7px;gap:5px;font-size:11px}.release-note small{font-size:10px;padding:3px 6px}.release-note svg{width:17px}}
-@media(max-width:375px){#download{grid-template-columns:1fr}.release-note{padding-inline:17px;font-size:13px}}
-</style>
 </head>
 <body>
 <svg id="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -38,51 +29,65 @@
 </svg>
 <header class="wrapper">
 <a href="#home" class="wordmark" aria-label="Ruby Music"><img src="brand/ruby.png" width="390" height="130" alt="Ruby"></a>
-<nav><a href="#download" data-en="Download">التحميل</a><a href="#live">Ruby Live</a><a href="#help" data-en="Help">المساعدة</a></nav>
+<nav><a href="#download" data-en="Download">التحميل</a><a href="#live">Jam</a><a href="#studio">Studio</a><a href="#new" data-en="What’s new">الجديد</a><a href="#help" data-en="Help">المساعدة</a></nav>
 <div class="links">
 <a class="credit" aria-label="SoKa on Discord" href="https://discord.com/users/129402877071327232" target="_blank" rel="noopener noreferrer"><svg><use href="#discord"/></svg><span>SoKa</span></a>
 <button id="language" type="button"><svg><use href="#globe"/></svg><span data-en="العربية">English</span></button></div>
 </header>
 <main id="home">
 <section class="hero wrapper">
-<div class="lead">
-<div class="edition" dir="ltr"><b>RUBY MUSIC</b><span></span>3.1.0</div>
-<h1><span data-en="One song.">نفس الأغنية.</span><br><em data-en="One moment.">بنفس اللحظة.</em></h1>
-<p data-en="Play your music on Windows and Android. Pick a host in Ruby Live and listen together with one tap. No code or invite link needed.">شغّل موسيقاك على ويندوز وأندرويد. ويا Ruby Live اختار منو تسمع ويّاه بضغطة، بدون كود أو رابط دعوة.</p>
+<h1 data-en="Play the song. Feel the room.">شغّل الأغنية وعيش الجو</h1>
+<p class="sub" data-en="Ruby for Windows and Android. Your files, Spotify, YouTube Music and SoundCloud in one place.">روبي لويندوز وأندرويد. ملفاتك وSpotify وYouTube Music وSoundCloud بمكان واحد.</p>
 <div id="download">
-<a class="download primary" download href="Ruby-3.1.0-Windows-x64.zip"><svg><use href="#windows"/></svg><span><strong data-en="Get Ruby for Windows">تحميل لويندوز</strong><small dir="ltr">Windows x64 · 3.1.0 · ZIP</small></span></a>
-<a class="download secondary" download href="Ruby-3.1.0-Android-arm64.apk"><svg><use href="#android"/></svg><span><strong data-en="Get Ruby for Android">تحميل لأندرويد</strong><small dir="ltr">Android 8+ · 3.1.0 · ARM64 APK</small></span></a>
-<div class="release-note"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="3"/><path d="M11 4h2m-2.5 15.5h3"/></svg><b dir="ltr">iPhone · IPA</b><small lang="en">Soon</small></div>
-<div class="release-note"><svg aria-hidden="true"><use href="#discord"/></svg><b dir="ltr">Ruby Discord</b><small lang="en">Soon</small></div>
+<a class="download primary" download href="Ruby-3.1.0-Windows-x64.zip"><svg><use href="#windows"/></svg><span><strong data-en="Get Ruby for Windows">تحميل لويندوز</strong><small dir="ltr">Windows x64 · 3.1.0</small></span></a>
+<a class="download secondary" download href="Ruby-3.1.0-Android-arm64.apk"><svg><use href="#android"/></svg><span><strong data-en="Get Ruby for Android">تحميل لأندرويد</strong><small dir="ltr">Android 8+ · 3.1.0</small></span></a>
 </div>
-<a href="#install" id="guide"><span data-en="Installation and file verification">طريقة التثبيت والتحقّق من الملفات</span><svg><use href="#arrow"/></svg></a>
+<div class="under"><a href="#install" id="guide"><span data-en="Installation and file verification">طريقة التثبيت والتحقّق من الملفات</span></a><span class="soon" dir="ltr">iPhone <small>Soon</small></span><span class="soon" dir="ltr">Ruby Discord <small>Soon</small></span></div>
+<div class="stage" id="stage" dir="ltr">
+<div class="disc" aria-hidden="true"><div class="label"></div></div>
+<picture><source media="(max-width:700px)" srcset="shots/modern-glass.webp" width="700" height="1516"><img id="sleeve" src="shots/pc-glass.webp" width="1760" height="1100" alt="Ruby" fetchpriority="high"></picture>
 </div>
-<div class="art" aria-hidden="true">
-<img src="brand/groove.webp" width="1254" height="1254" alt="" fetchpriority="high">
-<div class="signal" dir="ltr"><div class="pulse"><svg><use href="#radio"/></svg></div><div><b>Ruby Live</b><div id="wave"></div></div></div>
-</div>
+<div class="themes"><p id="pick" data-en="Pick one of Ruby’s 27 themes and the whole page wears it">اختار من ثيمات روبي الـ27، والصفحة كلها تلبس لونه</p><div class="dots" role="group" aria-labelledby="pick" dir="ltr"><button type="button" data-theme="glass" aria-pressed="true"><i></i><span>Liquid Glass</span></button><button type="button" data-theme="bagh" aria-pressed="false"><i></i><span>Baghdad Nights</span></button><button type="button" data-theme="matcha" aria-pressed="false"><i></i><span>Matcha</span></button><button type="button" data-theme="aurora" aria-pressed="false"><i></i><span>Aurora</span></button><button type="button" data-theme="sunset" aria-pressed="false"><i></i><span>Sunset Drive</span></button><button type="button" data-theme="hills" aria-pressed="false"><i></i><span>Rolling Hills</span></button></div></div>
 </section>
-<section class="features wrapper" aria-label="Ruby">
-<div><svg><use href="#radio"/></svg><div><h2>Ruby Live</h2><p data-en="Open a public room. You choose the music and control playback.">افتح جلسة عامة. إنت تختار الأغاني وتتحكّم بالتشغيل.</p></div></div>
-<div><svg><use href="#head"/></svg><div><h2 data-en="Private Jam">جلسة خاصة</h2><p data-en="Invite friends with a code. Let them add songs or share the controls.">ادعُ أصدقاءك بالكود وخلّيهم يضيفون أغاني أو يتحكّمون بالتشغيل.</p></div></div>
-<div><svg><use href="#eq"/></svg><div><h2 data-en="Abyss reverb">صدى Abyss</h2><p data-en="Try Abyss in Studio. Shape the stereo tail from 0.5 to 18 seconds.">جرّب Abyss من Studio واضبط مدة الصدى من نص ثانية إلى 18 ثانية.</p></div></div>
-</section>
-<section class="live wrapper" id="live">
-<div class="instructions">
-<div class="edition" dir="ltr"><b>RUBY LIVE</b><span></span>01</div>
+<section class="part wrapper" id="live">
+<div class="words">
 <h2 data-en="Listen together">اسمعوا سوا</h2>
-<p data-en="Open Jam inside Ruby, then choose how you want to listen.">افتح Jam داخل روبي، واختار شلون تحب تشارك.</p>
+<p data-en="Open a Jam and everyone hears the same second. Chat, request songs and vote on what plays next. Invite friends with a code, or go live for anyone.">افتح Jam وكلكم تسمعون نفس الثانية. سولفوا، اطلبوا أغاني، وصوّتوا على الجاية. ادعُ أصدقاءك بكود، أو افتحها للكل بـRuby Live.</p>
 <div class="toggle"><button type="button" aria-pressed="true" data-en="Host a room">أفتح جلسة</button><button type="button" aria-pressed="false" data-en="Join a host">أسمع ويا شخص</button></div>
 <div class="steps"><ol><li data-en="Play a track and open Jam. On Windows you can also press Ctrl + J.">شغّل أغنية وافتح Jam. على ويندوز تگدر تضغط Ctrl + J.</li><li data-en="Choose a nickname or leave it blank for a temporary name.">اكتب اسم عرض أو خلّيه فارغ حتى تاخذ اسم مؤقّت.</li><li data-en="Tap Go live. Anyone can listen until you tap End live.">اضغط Go live. أي شخص يگدر يسمع ويّاك لحد ما تضغط End live.</li></ol>
 <ol hidden><li data-en="In Jam, press Find people and wait a few seconds.">من Jam اضغط Find people وانتظر كم ثانية.</li><li data-en="Tap Listen beside the host you want. Your device plays the song in sync when available.">اضغط Listen يم الاسم اللي تختاره. إذا الأغنية متوفرة عندك، يشتغل الصوت بالتزامن.</li><li data-en="Use Leave to exit. If the list is empty, tap Refresh to search again.">اضغط Leave حتى تطلع. إذا القائمة فارغة، اضغط Refresh حتى تبحث من جديد.</li></ol></div>
 </div>
-<div class="demo" dir="ltr">
-<div class="mock"><div class="mocktop"><b>Jam</b><svg><use href="#head"/></svg></div>
-<div class="mockhead"><strong>Ruby Live</strong><small>Find people</small></div>
-<div class="mockrow"><i>S</i><span>SoKa</span><b id="previewAction">Go live</b></div>
-<div class="mockend"><span></span>Private Jam</div></div>
-<div class="caption" data-en="Interface preview">مثال توضيحي للواجهة</div>
-</div></section>
+<img class="panel" src="shots/jam.webp" width="788" height="1204" alt="Ruby Jam" loading="lazy">
+</section>
+<section class="part flip wrapper" id="studio">
+<div class="words">
+<h2 data-en="Change the sound">غيّر الصوت بإيدك</h2>
+<p data-en="Studio is one tap away while the song plays. What you move, you hear.">Studio يفتح بضغطة والأغنية شغّالة. أي شي تحرّكه تسمعه بوقتها.</p>
+<dl>
+<div><dt>Slowed · Nightcore</dt><dd data-en="Slow a song down or speed it up">بطّئ الأغنية أو سرّعها</dd></div>
+<div><dt>Abyss</dt><dd data-en="Reverb with a tail of up to 18 seconds">صدى يوصل لحد 18 ثانية</dd></div>
+<div><dt>8D</dt><dd data-en="The song circles your head, with headphones">الأغنية تدور حول راسك بالسماعة</dd></div>
+<div><dt>Karaoke</dt><dd data-en="Turn the singer down and take over">خفّف صوت المغنّي وغنّي إنت</dd></div>
+</dl>
+</div>
+<img class="phone" src="shots/studio.webp" width="700" height="1516" alt="Ruby Studio" loading="lazy">
+</section>
+<section class="two wrapper" id="phone">
+<h2 data-en="Two layouts for your phone">شكلين للموبايل</h2>
+<p data-en="Choose one in Settings, Display, Mobile Layout. Every feature is in both.">تختار من Settings ثم Display ثم Mobile Layout. كل الميزات موجودة بالاثنين.</p>
+<div class="pair" dir="ltr"><figure><img class="phone" id="original" src="shots/original-glass.webp" width="700" height="1516" alt="Ruby Original" loading="lazy"><figcaption>Ruby Original</figcaption></figure><figure><img class="phone" id="modern" src="shots/modern-glass.webp" width="700" height="1516" alt="Ruby Modern" loading="lazy"><figcaption>Ruby Modern</figcaption></figure></div>
+</section>
+<section class="news wrapper" id="new">
+<h2 data-en="New in 3.1.0">الجديد في 3.1.0</h2>
+<ul>
+<li data-en="Search and add songs right inside the Jam, from any service.">ابحث وضيف أغاني من داخل Jam، من أي خدمة.</li>
+<li data-en="The host decides who adds songs and who can skip.">صاحب الجلسة يقرّر منو يضيف ومنو يبدّل الأغنية.</li>
+<li data-en="All three accounts in one place, and one code hands them to your Android phone.">حساباتك الثلاثة بمكان واحد، وكود واحد ينقلها لموبايلك الأندرويد.</li>
+<li data-en="Your SoundCloud likes, playlists, albums and artists.">إعجاباتك وقوائمك وألبوماتك وفنانينك من SoundCloud.</li>
+<li data-en="Shuffle plays your whole list once before repeating a song.">الخلط يمرّ على قائمتك كلها قبل ما يعيد أغنية.</li>
+<li data-en="Downloads carry on after a restart.">التنزيلات تكمّل من مكانها بعد إعادة التشغيل.</li>
+</ul>
+</section>
 <section class="faq wrapper" id="help"><h2 data-en="Help">المساعدة</h2><div>
 <details id="install"><summary data-en="How do I install Ruby?">شلون أثبّت روبي؟</summary>
 <p data-en="Windows 10/11 x64 • Close Ruby from the system tray. Extract Ruby.exe from the ZIP and open it to install or update. The Windows app is unsigned.">ويندوز 10 أو 11 بنظام x64 • أغلق روبي من يم الساعة، فكّ ضغط ملف ZIP وافتح Ruby.exe للتثبيت أو التحديث. برنامج ويندوز غير موقّع رقمياً.</p>
@@ -98,8 +103,8 @@
 <details><summary data-en="How do I update Ruby?">شلون أحدّث روبي؟</summary><p data-en="Open Settings → About → Check now. From 1.8.0 Ruby updates itself, with nothing to remove or download again. On Android the system asks before it installs. If you use an older version with a different website or an empty address, download the new version here.">من Settings افتح About واضغط Check now. من إصدار 1.8.0 روبي يحدّث نفسه تلقائياً، بدون حذف أو تنزيل من جديد. على أندرويد النظام يطلب موافقتك قبل التثبيت. إذا عندك نسخة قديمة وعنوان الموقع مختلف أو فارغ، نزّل النسخة الجديدة من هنا.</p></details>
 </div></section>
 </main>
-<footer class="wrapper"><a class="wordmark" href="#home"><img src="brand/ruby.png" width="390" height="130" alt="Ruby"></a><span dir="ltr">© 2026 Ruby Music · SoKa</span>
+<footer class="wrapper"><a class="wordmark" href="#home"><img src="brand/ruby.png" width="390" height="130" alt="Ruby"></a><span dir="ltr">© 2027 Ruby Music · SoKa</span>
 <a class="credit" href="https://discord.com/users/129402877071327232" target="_blank" rel="noopener noreferrer"><svg><use href="#discord"/></svg> SoKa · Discord <svg><use href="#arrow"/></svg></a></footer>
-<script src="ruby.js"></script>
+<script src="ruby.js?v=3"></script>
 </body>
 </html>
