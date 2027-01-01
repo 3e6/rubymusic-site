@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1b060c">
+<meta name="theme-color" content="#ff2b50">
 <meta name="description" content="حمّل Ruby Music لويندوز وأندرويد. شغّل موسيقاك واسمع ويّا أصدقائك بضغطة من داخل التطبيق.">
-<meta property="og:title" content="Ruby Music · Windows 3.1.0 · Android 3.1.0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ruby Music">
+<meta property="og:title" content="شغّل الأغنية وعيش الجو">
+<meta property="og:description" content="روبي لويندوز وأندرويد. ملفاتك وSpotify وYouTube Music وSoundCloud بمكان واحد، واسمع ويّا أصدقائك بنفس اللحظة.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://rubymusic.top/brand/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://rubymusic.top/">
 <link rel="canonical" href="https://rubymusic.top/">
 <link rel="icon" href="brand/mark.png">
@@ -39,8 +45,8 @@
 <h1 data-en="Play the song. Feel the room.">شغّل الأغنية وعيش الجو</h1>
 <p class="sub" data-en="Ruby for Windows and Android. Your files, Spotify, YouTube Music and SoundCloud in one place.">روبي لويندوز وأندرويد. ملفاتك وSpotify وYouTube Music وSoundCloud بمكان واحد.</p>
 <div id="download">
-<a class="download primary" download href="Ruby-3.1.0-Windows-x64.zip"><svg><use href="#windows"/></svg><span><strong data-en="Get Ruby for Windows">تحميل لويندوز</strong><small dir="ltr">Windows x64 · 3.1.0</small></span></a>
-<a class="download secondary" download href="Ruby-3.1.0-Android-arm64.apk"><svg><use href="#android"/></svg><span><strong data-en="Get Ruby for Android">تحميل لأندرويد</strong><small dir="ltr">Android 8+ · 3.1.0</small></span></a>
+<a class="download primary" download href="Ruby-3.1.1-Windows-x64.zip"><svg><use href="#windows"/></svg><span><strong data-en="Get Ruby for Windows">تحميل لويندوز</strong><small dir="ltr">Windows x64 · 3.1.1</small></span></a>
+<a class="download secondary" download href="Ruby-3.1.1-Android-arm64.apk"><svg><use href="#android"/></svg><span><strong data-en="Get Ruby for Android">تحميل لأندرويد</strong><small dir="ltr">Android 8+ · 3.1.1</small></span></a>
 </div>
 <div class="under"><a href="#install" id="guide"><span data-en="Installation and file verification">طريقة التثبيت والتحقّق من الملفات</span></a><span class="soon" dir="ltr">iPhone <small>Soon</small></span><span class="soon" dir="ltr">Ruby Discord <small>Soon</small></span></div>
 <div class="stage" id="stage" dir="ltr">
@@ -78,8 +84,9 @@
 <div class="pair" dir="ltr"><figure><img class="phone" id="original" src="shots/original-glass.webp" width="700" height="1516" alt="Ruby Original" loading="lazy"><figcaption>Ruby Original</figcaption></figure><figure><img class="phone" id="modern" src="shots/modern-glass.webp" width="700" height="1516" alt="Ruby Modern" loading="lazy"><figcaption>Ruby Modern</figcaption></figure></div>
 </section>
 <section class="news wrapper" id="new">
-<h2 data-en="New in 3.1.0">الجديد في 3.1.0</h2>
+<h2 data-en="New in 3.1">الجديد في 3.1</h2>
 <ul>
+<li data-en="Android: your Discord status shows the song you’re playing, straight from the phone.">أندرويد: حالتك بديسكورد تعرض الأغنية اللي تسمعها، من الموبايل مباشرة.</li>
 <li data-en="Search and add songs right inside the Jam, from any service.">ابحث وضيف أغاني من داخل Jam، من أي خدمة.</li>
 <li data-en="The host decides who adds songs and who can skip.">صاحب الجلسة يقرّر منو يضيف ومنو يبدّل الأغنية.</li>
 <li data-en="All three accounts in one place, and one code hands them to your Android phone.">حساباتك الثلاثة بمكان واحد، وكود واحد ينقلها لموبايلك الأندرويد.</li>
@@ -92,11 +99,12 @@
 <details id="install"><summary data-en="How do I install Ruby?">شلون أثبّت روبي؟</summary>
 <p data-en="Windows 10/11 x64 • Close Ruby from the system tray. Extract Ruby.exe from the ZIP and open it to install or update. The Windows app is unsigned.">ويندوز 10 أو 11 بنظام x64 • أغلق روبي من يم الساعة، فكّ ضغط ملف ZIP وافتح Ruby.exe للتثبيت أو التحديث. برنامج ويندوز غير موقّع رقمياً.</p>
 <p data-en="Android 8+ ARM64 • Open the downloaded APK to install it. The signature matches Ruby 1.7.0. A copy with another signature cannot be updated in place. Back up your data before removing an older copy.">أندرويد 8 وأحدث بمعالج ARM64 • افتح ملف APK بعد التنزيل. التوقيع نفس إصدار 1.7.0. إذا نسختك بتوقيع مختلف، ما تگدر تثبّت التحديث فوقها. احفظ بياناتك قبل إزالة أي نسخة قديمة.</p>
-<div class="hash" dir="ltr"><strong>Windows ZIP · SHA-256</strong><div><code id="winHash">ebe7628c55236f0bf827b89bde2142fb11ead19df08c4f0544c1d397fcfed78a</code><button type="button" data-copy="winHash" aria-label="Copy Windows SHA-256"><svg><use href="#copy"/></svg></button></div></div>
-<div class="hash" dir="ltr"><strong>Android APK · SHA-256</strong><div><code id="apkHash">9a2e84cd6d110475513756154afcecca4b1ea56cc9e0b1ed053b93e83a0171b7</code><button type="button" data-copy="apkHash" aria-label="Copy Android SHA-256"><svg><use href="#copy"/></svg></button></div></div><output aria-live="polite"></output>
+<div class="hash" dir="ltr"><strong>Windows ZIP · SHA-256</strong><div><code id="winHash">def0c377042c2ad23d09c3a3b74da248c7fba803e45ddfbf6e93dfc55c2c956d</code><button type="button" data-copy="winHash" aria-label="Copy Windows SHA-256"><svg><use href="#copy"/></svg></button></div></div>
+<div class="hash" dir="ltr"><strong>Android APK · SHA-256</strong><div><code id="apkHash">cbdddfb7cb71e7b21bc79c577a9b441821492e3150fedc853a295c2fc9f10255</code><button type="button" data-copy="apkHash" aria-label="Copy Android SHA-256"><svg><use href="#copy"/></svg></button></div></div><output aria-live="polite"></output>
 </details>
-<details><summary data-en="Who can see what I play?">منو يشوف شنو أسمع؟</summary><p data-en="You appear in Ruby Live only after choosing Go live. The public directory on ntfy.sh receives a nickname and public room ID. Listeners can see the track and playback position via the Jam relay. End live closes the room. Display names are unverified. On Windows, Listen along can also let people who see your Discord status join. Turn it off in Jam to keep that link off your status.">على ويندوز، خيار Listen along يسمح للي يشوف حالتك بديسكورد ينضم إلك. تگدر تطفّيه من Jam. تظهر بالدليل العام بس من تضغط Go live. دليل ntfy.sh العام يستلم اسم العرض ومعرّف الجلسة. المستمعين يشوفون الأغنية وتوقيت التشغيل عبر خادم Jam. اضغط End live لإنهاء الجلسة. أسماء العرض غير موثّقة.</p><p data-en="Discord activity is a separate setting under Playback on Windows.">عرض الأغنية بالدسكورد إله إعداد منفصل بقسم Playback على ويندوز.</p></details>
+<details><summary data-en="Who can see what I play?">منو يشوف شنو أسمع؟</summary><p data-en="You appear in Ruby Live only after choosing Go live. The public directory on ntfy.sh receives a nickname and public room ID. Listeners can see the track and playback position via the Jam relay. End live closes the room. Display names are unverified. On Windows, Listen along can also let people who see your Discord status join. Turn it off in Jam to keep that link off your status.">على ويندوز، خيار Listen along يسمح للي يشوف حالتك بديسكورد ينضم إلك. تگدر تطفّيه من Jam. تظهر بالدليل العام بس من تضغط Go live. دليل ntfy.sh العام يستلم اسم العرض ومعرّف الجلسة. المستمعين يشوفون الأغنية وتوقيت التشغيل عبر خادم Jam. اضغط End live لإنهاء الجلسة. أسماء العرض غير موثّقة.</p><p data-en="Showing your song on Discord is a separate setting under Playback, on Windows and Android.">عرض الأغنية بديسكورد إله إعداد منفصل بقسم Playback، على ويندوز وأندرويد.</p></details>
 <details><summary data-en="How do I use Jam on Android?">شلون أستخدم Jam على أندرويد؟</summary><p data-en="Tap Jam on Home or the people icon at the foot of the full player. Select Find people and then Listen to join a public session without a code. To host, play a song and tap Go live.">اضغط Jam بالصفحة الرئيسية أو أيقونة الأشخاص أسفل المشغّل الكامل. اختار Find people وبعدها Listen حتى تنضم بدون كود. حتى تفتح جلسة عامة، شغّل أغنية واضغط Go live.</p></details>
+<details><summary data-en="How do I show my song on Discord from my phone?">شلون أعرض أغنيتي بديسكورد من الموبايل؟</summary><p data-en="Android, from Ruby 3.1.1: have the Discord app installed and signed in on the same phone, then play a song. It’s on from the start. To turn it off: Settings → Playback → Show what you're playing on Discord.">على أندرويد من إصدار 3.1.1: خلّي ديسكورد منصّب ومسجّل بيه على نفس الموبايل، وشغّل أغنية. الخيار شغّال من البداية. حتى تطفّيه افتح Settings ثم Playback ثم Show what you're playing on Discord.</p><p data-en="Ruby says Accepted by Discord but friends see nothing? In Discord’s settings turn on sharing your activity, and check that you aren’t Invisible. If it goes away when the screen is off, let Discord run in the background in your phone’s battery settings.">إذا روبي يگول Accepted by Discord وأصدقاءك ما يشوفون شي، شغّل مشاركة النشاط من إعدادات ديسكورد وتأكد إن حالتك مو Invisible. إذا تختفي والشاشة مطفية، اسمح لديسكورد يشتغل بالخلفية من إعدادات البطارية بموبايلك.</p></details>
 <details><summary data-en="How do I turn on 8D?">شلون أشغّل 8D؟</summary><p data-en="Use stereo headphones. On Android, open the full player and tap FX. In FX, turn on 8D, then choose between 4 and 20 seconds per turn.">البس سماعة ستيريو. على أندرويد افتح المشغّل الكامل واضغط FX. شغّل 8D. اختار مدة اللفّة من ٤ إلى ٢٠ ثانية.</p></details>
 <details><summary data-en="Which reverb should I use?">أي صدى أختار للأغاني؟</summary><p data-en="Open FX → Studio. Use Plate for a short, bright reflection or Hall for a smooth space. For a longer, more spacious sound choose Cavern or Abyss. Start at 82% and 12 seconds for Abyss. Reverb changes the amount, Tail changes the length. Choose Off to compare.">افتح FX وبعدها Studio. اختار Plate لصدى قصير ولامع، أو Hall لصدى ناعم. جرّب Cavern للعمق أو Abyss لأطول صدى. ابدأ بـ82% و12 ثانية على Abyss. من Reverb تتحكّم بقوة الصدى ومن Tail تضبط مدّته. اضغط Off حتى تقارن.</p></details>
 <details><summary data-en="Why can’t I hear a track?">ليش بعض الأغاني ما تشتغل عندي؟</summary><p data-en="Each device uses its own music sources. A local track may be matched by name. Availability depends on your region, account and connection. Discovery and playback can be affected by service limits.">كل جهاز يشغّل الموسيقى من مصادره. إذا الأغنية ملف محلي، روبي يحاول يلكاها بالاسم. توفّرها يعتمد على حسابك والمنطقة والاتصال. حدود الخدمات الخارجية ممكن تأثّر على البحث والتشغيل.</p></details>

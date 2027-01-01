@@ -2,8 +2,8 @@
   "schema": 1,
   "app": "Ruby",
   "platform": "windows-x64",
-  "version": "3.1.0",
-  "summary": "Two phone layouts, search and add songs inside a Jam, your SoundCloud account, a better Shuffle and many fixes.",
-  "bytes": 101542400,
-  "sha256": "f2d217aeddbe750c255a132412208075020968a6f02ce889cc84d24b2ddb7d58"
+  "version": "3.1.1",
+  "summary": "Studio's buttons and sliders can be read in light themes.",
+  "bytes": 101631488,
+  "sha256": "5c046ffe46c8b8d25c4937911706e96384b80400b606da3362f3f4b142c2ab44"
 }
