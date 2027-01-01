@@ -9,10 +9,11 @@ Glass) come with their own licence as before.
 | Cantarell-* | Cantarell (two instances of the variable font) | SIL OFL 1.1 |
 | Fredoka-* | Fredoka (two instances of the variable font) | SIL OFL 1.1 |
 | NotoSerif-* | Noto Serif | SIL OFL 1.1 |
+| NotoSansArabic-* | Noto Sans Arabic (whole; line spacing tightened) | SIL OFL 1.1 |
 | AdwaitaMono-* | Adwaita Mono | SIL OFL 1.1 |
-| LiquifyGrotesk-* | Liberation Sans, renamed because that name is reserved for the unmodified font | SIL OFL 1.1 |
+| RubyGrotesk-* | Liberation Sans, renamed because that name is reserved for the unmodified font | SIL OFL 1.1 |
 | DejaVuSansCondensed-* | DejaVu Sans Condensed | Bitstream Vera and Arev licences |
-| LiquifyDots, LiquifyPixels | drawn from the X11 misc-fixed 6x10 bitmap font ("Public domain terminal emulator font") | public domain |
+| RubyDots, RubyPixels | drawn from the X11 misc-fixed 6x10 bitmap font ("Public domain terminal emulator font") | public domain |
 
 ## Copyright notices of the OFL fonts
 
@@ -20,6 +21,7 @@ Glass) come with their own licence as before.
 - Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
 - Copyright 2019 The Cantarell Project Authors (https://gitlab.gnome.org/GNOME/cantarell-fonts)
 - Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+- Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
 - Copyright 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net); Copyright (c) 2016, The Inter Project Authors; Copyright (c) 2025, Jamie Gravendeel; Copyright (c) 2025, Florian Müllner
 - Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine. Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
 

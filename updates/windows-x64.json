@@ -2,8 +2,8 @@
   "schema": 1,
   "app": "Ruby",
   "platform": "windows-x64",
-  "version": "2.3.0",
-  "summary": "Friends hear your reverb, 8D and slowed sound with you, and slowed songs stay in time.",
-  "bytes": 83159552,
-  "sha256": "03515c6d107cf8a1610180e417ead0c500f0dbd60cb3fc3f2075b3535644eca2"
+  "version": "3.1.0",
+  "summary": "Two phone layouts, search and add songs inside a Jam, your SoundCloud account, a better Shuffle and many fixes.",
+  "bytes": 101542400,
+  "sha256": "f2d217aeddbe750c255a132412208075020968a6f02ce889cc84d24b2ddb7d58"
 }

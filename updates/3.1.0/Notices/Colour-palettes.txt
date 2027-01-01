@@ -1,0 +1,11 @@
+Colour palettes
+
+Six of Ruby's themes use colours from palettes made by others. Some shades were
+adjusted for contrast. Ruby isn't affiliated with these projects.
+
+Catppuccin    https://github.com/catppuccin/catppuccin
+Tokyo Night   https://github.com/enkia/tokyo-night-vscode-theme
+Nord          https://github.com/nordtheme/nord
+Dracula       https://github.com/dracula/dracula-theme
+Rose Pine     https://github.com/rose-pine/rose-pine-theme
+Gruvbox       https://github.com/morhetz/gruvbox
